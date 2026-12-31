@@ -21,7 +21,7 @@
       certificateFile = "/etc/secrets/cloudflared/sapphicco.de.pem";
       credentialsFile = "/etc/secrets/cloudflared/07866631-48bc-4a88-8c00-72e27327d06b.json";
       ingress."bw.sapphicco.de" = "http://127.0.0.1:8222";
-      default = "http_status:404";
+      default = "http://127.0.0.1:8222";
     };
   };
 }
