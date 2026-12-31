@@ -5,15 +5,48 @@
 }: {
   imports = [
     ./hardware-configuration.nix
-    ../../module/systemd-boot.nix
     ../../profile/server_x86_64-linux.nix
     ../../module/systemd-networkd-en_dhcp.nix
     ../../module/incus.nix
   ];
 
+  # Hardware > Boot
+  boot.loader.canTouchEfiVariables = true;
+  boot.loader.grub = {
+    enable = true;
+    efiSupport = true;
+    copyKernels = true;
+
+    mirroredBoots = [
+      {
+        devices = ["nodev"];
+        path = "/boot";
+      },
+      {
+        devices = ["nodev"];
+        path = "/boot2";
+      }
+    ];
+  };
+  fileSystems = {
+    "/boot" = {
+      device = "/dev/disk/by-partlabel/ESP0";
+      fsType = "vfat";
+      options = [ "fmask=0022" "dmask=0022" "nofail" "x-systemd.device-timeout=5s" ];
+    };
+    "/boot2" = {
+      device = "/dev/disk/by-partlabel/ESP1";
+      fsType = "vfat";
+      options = [ "fmask=0022" "dmask=0022" "nofail" "x-systemd.device-timeout=5s" ];
+    };
+  };
+
+  # Hardware > Networking
   networking.hostName = "hyperhaj";
   networking.hostId = "ef6c5017";
   networking.firewall.enable = false;
+
+  # Hardware > Memory
   zramSwap.enable = false;
   hardware.ksm.enable = true;
 
