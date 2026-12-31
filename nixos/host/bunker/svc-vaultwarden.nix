@@ -19,6 +19,7 @@
 
     tunnels."vaultwarden" = {
       certificateFile = "/etc/secrets/cloudflared/sapphicco.de.pem";
+      credentialsFile = "/etc/secrets/cloudflared/bw.sapphicco.de.json";
       ingress."bw.sapphicco.de" = "http://127.0.0.1:8222";
       default = "http_status:404";
     };
