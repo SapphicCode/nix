@@ -98,8 +98,8 @@
     # remember to do Table = "off" in the Interface section!
   };
   systemd.services.network-set-up-wgtun = {
-    wants = ["wg-quick-wg0.service"];
-    after = ["wg-quick-wg0.service"];
+    wants = ["wg-quick-wg0.service" "incus.service"];
+    after = ["wg-quick-wg0.service" "incus.service"];
     wantedBy = ["multi-user.target"];
     unitConfig.Type = "oneshot";
     script = ''
