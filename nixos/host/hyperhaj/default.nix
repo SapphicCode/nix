@@ -21,7 +21,7 @@
       {
         devices = ["nodev"];
         path = "/boot";
-      },
+      }
       {
         devices = ["nodev"];
         path = "/boot2";
