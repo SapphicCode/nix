@@ -14,9 +14,6 @@
     ../module/printing.nix
     # ../module/distbuild-blahaj.nix
   ];
-  # Hardware > Boot
-  boot.initrd.systemd.enable = true;
-
   # Kernel > Memory deadlocks
   systemd.watchdog.runtimeTime = "20s";
   systemd.oomd = {
