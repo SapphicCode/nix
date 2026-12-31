@@ -40,6 +40,7 @@
       options = ["fmask=0022" "dmask=0022" "nofail" "x-systemd.device-timeout=5s"];
     };
   };
+  boot.zfs.forceImportRoot = true; # no remote KVM
 
   # Hardware > Networking
   networking.hostName = "hyperhaj";
