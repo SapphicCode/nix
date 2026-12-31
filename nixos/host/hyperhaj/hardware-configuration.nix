@@ -21,11 +21,11 @@
     fsType = "zfs";
   };
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/CB78-1138";
-    fsType = "vfat";
-    options = ["fmask=0022" "dmask=0022"];
-  };
+  # fileSystems."/boot" = { # SEE ./default.nix
+  #   device = "/dev/disk/by-uuid/CB78-1138";
+  #   fsType = "vfat";
+  #   options = ["fmask=0022" "dmask=0022"];
+  # };
 
   fileSystems."/nix/store" = {
     device = "hyperhaj/nix-store";
