@@ -30,6 +30,7 @@ with pkgs;
     then
       with pkgs; [
         cryptsetup
+        efibootmgr
       ]
     else []
   )
