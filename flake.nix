@@ -15,6 +15,12 @@
       url = "github:LnL7/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    stapelberg = {
+      url = "github:stapelberg/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-unstable-small.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs = {
@@ -24,6 +30,7 @@
     flake-utils,
     home-manager,
     nix-darwin,
+    stapelberg,
     ...
   }:
     {
@@ -160,7 +167,10 @@
         "bunker" = nixpkgs.lib.nixosSystem {
           inherit system pkgs;
           specialArgs = {inherit unstable;};
-          modules = [./nixos/host/bunker];
+          modules = [
+            ./nixos/host/bunker
+            stapelberg.lib.postgresqlLocale
+          ];
         };
         "nostromo" = nixpkgs.lib.nixosSystem {
           inherit system pkgs;
