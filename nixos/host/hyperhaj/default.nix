@@ -32,12 +32,12 @@
     "/boot" = {
       device = "/dev/disk/by-partlabel/ESP0";
       fsType = "vfat";
-      options = [ "fmask=0022" "dmask=0022" "nofail" "x-systemd.device-timeout=5s" ];
+      options = ["fmask=0022" "dmask=0022" "nofail" "x-systemd.device-timeout=5s"];
     };
     "/boot2" = {
       device = "/dev/disk/by-partlabel/ESP1";
       fsType = "vfat";
-      options = [ "fmask=0022" "dmask=0022" "nofail" "x-systemd.device-timeout=5s" ];
+      options = ["fmask=0022" "dmask=0022" "nofail" "x-systemd.device-timeout=5s"];
     };
   };
 
