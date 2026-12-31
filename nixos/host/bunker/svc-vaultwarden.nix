@@ -9,7 +9,7 @@
       DOMAIN = "https://bw.sapphicco.de";
       ALLOW_SIGNUPS = false;
       USE_SENDMAIL = false;
-      IP_HEADER_TRUSTED_PROXIES = "127.0.0.1";
+      IP_HEADER = "X-Forwarded-For";
     };
     configurePostgres = true;
     environmentFile = "/etc/secrets/vaultwarden/vaultwarden.env";
