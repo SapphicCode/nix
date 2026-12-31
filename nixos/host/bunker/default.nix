@@ -8,6 +8,7 @@
     ./svc-postgresql.nix
     ./svc-victorialogs.nix
     ./svc-victoriametrics.nix
+    ./svc-vaultwarden.nix
   ];
 
   networking.hostName = "bunker";
