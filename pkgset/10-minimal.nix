@@ -3,6 +3,7 @@ with pkgs; [
   # bare minimum
   git-lfs
   delta # pager for git
+  jujutsu
   chezmoi
 
   # shell

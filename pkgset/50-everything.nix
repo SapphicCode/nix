@@ -13,7 +13,6 @@ with pkgs;
     yt-dlp
     jwt-cli
     fossil
-    jujutsu
     taskwarrior3
     taskwarrior-tui
     timewarrior
