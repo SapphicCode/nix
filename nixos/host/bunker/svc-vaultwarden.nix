@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   services.vaultwarden = {
     enable = true;
-    package = pkgs.vaultwarden-postgres;
     dbBackend = "postgresql";
     config = {
       ROCKET_ADDRESS = "127.0.0.1";
